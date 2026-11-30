@@ -41,6 +41,31 @@ try {
     .toArray();
   console.log(exercise1);
 
+  section("Exercice 2 : chiffre d'affaires par catégorie (commandes paid)");
+  const exercise2 = await commands
+    .aggregate<{ _id: string; revenue: number }>([
+      // On filtre avant $unwind : moins de documents à éclater.
+      { $match: { status: "paid" } },
+      { $unwind: "$lines" },
+      {
+        $project: {
+          categoryId: "$lines.categoryId",
+          lineTotal: {
+            $multiply: ["$lines.quantity", "$lines.unitPrice"],
+          },
+        },
+      },
+      {
+        $group: {
+          _id: "$categoryId",
+          revenue: { $sum: "$lineTotal" },
+        },
+      },
+      { $sort: { revenue: -1 } },
+    ])
+    .toArray();
+  console.log(exercise2);
+
 } finally {
   await client.close();
 }
