@@ -8,6 +8,7 @@
     "mongo:exercices": "tsx src/mongo/03-exercices-documents.ts",
     "mongo:index": "tsx src/mongo/04-index.ts",
     "mongo:aggregation": "tsx src/mongo/05-aggregation.ts",
+    "mongo:change-stream": "tsx src/mongo/06-change-stream.ts",
     "typecheck": "tsc"
   },
   "dependencies": {
