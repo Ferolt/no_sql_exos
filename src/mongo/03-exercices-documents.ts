@@ -42,6 +42,40 @@ try {
     .toArray();
   console.log("Avec $elemMatch :", names(exercise2));
 
+  section("Exercice 3 : modifier un document imbriqué");
+  const original = { quantity: 12, reserved: 3, warehouse: "PAR" };
+  await products.updateOne({ _id: "product-1" }, { $set: { stock: original } });
+
+  // Requête proposée : $set sur l'objet stock remplace l'objet entier.
+  await products.updateOne(
+    { _id: "product-1" },
+    {
+      $set: {
+        stock: {
+          quantity: 8,
+        },
+      },
+    },
+  );
+  const replaced = await products.findOne({ _id: "product-1" }, { projection: { stock: 1 } });
+  console.log("Requête proposée →", replaced);
+  console.log("reserved et warehouse ont disparu : tout l'objet stock a été remplacé.");
+
+  // Correction : la notation par point ne cible que le champ quantity.
+  await products.updateOne({ _id: "product-1" }, { $set: { stock: original } });
+  await products.updateOne(
+    { _id: "product-1" },
+    {
+      $set: {
+        "stock.quantity": 8,
+      },
+    },
+  );
+  const fixed = await products.findOne({ _id: "product-1" }, { projection: { stock: 1 } });
+  console.log("Requête corrigée →", fixed);
+
+  // On remet le seed dans son état initial pour les autres scripts.
+  await products.updateOne({ _id: "product-1" }, { $set: { stock: original } });
 } finally {
   await client.close();
 }
