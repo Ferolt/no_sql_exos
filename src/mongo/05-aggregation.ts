@@ -66,6 +66,23 @@ try {
     .toArray();
   console.log(exercise2);
 
+  section("Exercice 3 : top 5 des produits vendus (commandes paid)");
+  const exercise3 = await commands
+    .aggregate<{ _id: string; totalQuantity: number }>([
+      { $match: { status: "paid" } },
+      { $unwind: "$lines" },
+      {
+        $group: {
+          _id: "$lines.productId",
+          totalQuantity: { $sum: "$lines.quantity" },
+        },
+      },
+      // _id en second critère pour un classement stable en cas d'égalité.
+      { $sort: { totalQuantity: -1, _id: 1 } },
+      { $limit: 5 },
+    ])
+    .toArray();
+  console.log(exercise3);
 } finally {
   await client.close();
 }
