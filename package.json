@@ -5,6 +5,7 @@
     "sql": "tsx src/main.ts",
     "mongo:intro": "tsx src/mongo/01-intro.ts",
     "mongo:crud": "tsx src/mongo/02-crud.ts",
+    "mongo:exercices": "tsx src/mongo/03-exercices-documents.ts",
     "typecheck": "tsc"
   },
   "dependencies": {
