@@ -3,6 +3,7 @@
   "scripts": {
     "dev": "tsx src/main.ts",
     "sql": "tsx src/main.ts",
+    "mongo:intro": "tsx src/mongo/01-intro.ts",
     "typecheck": "tsc"
   },
   "dependencies": {
