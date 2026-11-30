@@ -12,6 +12,7 @@
     "valkey:modelisation": "tsx src/valkey/01-modelisation.ts",
     "valkey:structures": "tsx src/valkey/02-structures.ts",
     "valkey:cache": "tsx src/valkey/03-cache.ts",
+    "valkey:pubsub": "tsx src/valkey/04-pubsub.ts",
     "typecheck": "tsc"
   },
   "dependencies": {
