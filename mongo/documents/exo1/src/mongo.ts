@@ -6,7 +6,12 @@ await client.connect();
 
 const products = client.db("marketplace").collection("products")
 
-const result = await products.find().toArray();
+// Exercice 1 : les produits de la catégorie accessories
+// ayant au moins 20 unités en stock.
+const result = await products.find({
+  "categories.id": "accessories",
+  "stock.quantity": { $gte: 20 },
+}).toArray();
 
 console.log(result);
 
