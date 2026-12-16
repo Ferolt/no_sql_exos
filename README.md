@@ -1,5 +1,5 @@
 # TP NoSQL – exercices MongoDB et Valkey
-
+Le lien du repo : https://github.com/Ferolt/no_sql_exos.git
 Même structure que le support de cours : un dossier par exercice, chacun autonome
 (son `compose.yml`, son `package.json` et, pour MongoDB, son jeu de données dans `database/mongo`).
 
